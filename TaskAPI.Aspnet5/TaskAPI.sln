@@ -1,0 +1,32 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.24720.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3427C4A3-CDC7-41B8-BCDF-A41955D68C1B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{0C90E002-A144-4EC2-B118-C4C5813DDE07}"
+	ProjectSection(SolutionItems) = preProject
+		NuGet.Config = NuGet.Config
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskAPI", "TaskAPI.csproj", "{DD62D47B-D3CF-4266-86A1-40193E2456B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DD62D47B-D3CF-4266-86A1-40193E2456B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD62D47B-D3CF-4266-86A1-40193E2456B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD62D47B-D3CF-4266-86A1-40193E2456B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD62D47B-D3CF-4266-86A1-40193E2456B0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DD62D47B-D3CF-4266-86A1-40193E2456B0} = {3427C4A3-CDC7-41B8-BCDF-A41955D68C1B}
+	EndGlobalSection
+EndGlobal
