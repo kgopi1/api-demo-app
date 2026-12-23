@@ -108,7 +108,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -900,7 +900,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(increase(http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range]))",
+                        "expr": "sum(increase(api_http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -958,7 +958,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -1044,7 +1044,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -1130,7 +1130,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -1215,7 +1215,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -1614,7 +1614,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": true,
+              "collapse": false,
               "fillScreen": false,
               "hideHeader": false,
               "layout": {
