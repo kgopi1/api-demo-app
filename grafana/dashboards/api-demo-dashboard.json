@@ -981,7 +981,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(sum(increase(http_request_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(http_request_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0)) /(sum(increase(http_request_total{job=\"$job\"}[$__range])))",
+                        "expr": "(sum(increase(api_http_requests_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(api_http_requests_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0)) /(sum(increase(api_http_requests_total{job=\"$job\"}[$__range])))",
                         "legendFormat": "__auto",
                         "range": true
                       },
