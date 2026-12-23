@@ -194,7 +194,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -280,7 +280,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -366,7 +366,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -452,7 +452,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -538,7 +538,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -624,7 +624,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -708,7 +708,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -792,7 +792,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -877,7 +877,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.1"
+            "version": "13.4.1"
           }
         }
       },
@@ -1966,7 +1966,7 @@
             "text": "python-api",
             "value": "python-api"
           },
-          "definition": "label_values({job=\"python-api\"},job)",
+          "definition": "label_values({job=\"api\"},job)",
           "hide": "dontHide",
           "includeAll": false,
           "multi": false,
@@ -1980,7 +1980,7 @@
             "kind": "DataQuery",
             "spec": {
               "qryType": 1,
-              "query": "label_values({job=\"python-api\"},job)",
+              "query": "label_values({job=\"api\"},job)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
             },
             "version": "v0"
