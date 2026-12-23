@@ -1,0 +1,223 @@
+[
+    {
+        "Id": "728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd",
+        "Created": "2026-10-29T20:08:25.416270424Z",
+        "Path": "/usr/local/bin/entrypoint",
+        "Args": [
+            "/sbin/init"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 137,
+            "Error": "",
+            "StartedAt": "2026-12-19T19:35:23.558754433Z",
+            "FinishedAt": "2026-12-19T19:55:37.857731479Z"
+        },
+        "Image": "sha256:24f646398ba8fe575fbdcf6f48831e3a88d0853da8ecc9d2774168070e5a3bea",
+        "ResolvConfPath": "/devops/docker/containers/728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd/resolv.conf",
+        "HostnamePath": "/devops/docker/containers/728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd/hostname",
+        "HostsPath": "/devops/docker/containers/728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd/hosts",
+        "LogPath": "/devops/docker/containers/728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd/728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd-json.log",
+        "Name": "/observability-demo-control-plane",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "unconfined",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/lib/modules:/lib/modules:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "kind",
+            "PortBindings": {
+                "6443/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "38065"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "on-failure",
+                "MaximumRetryCount": 1
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "seccomp=unconfined",
+                "apparmor=unconfined",
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/run": "",
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null,
+            "Init": false
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "728a3846c43bf36e9cf219fcc84991069407f28ccb1cd8c99fef7cf4d1e893cd",
+                "LowerDir": "/devops/docker/overlay2/02d198c7697aba867b60c53dd2cab2689805e09b10af0cc10cb8fde58f592fc8-init/diff:/devops/docker/overlay2/09953c1fbf4be621a46958346ce3d7cbcce1f8752a56296a7ccb87825e4257c8/diff:/devops/docker/overlay2/6acd96e56804f5fec66bc27b8e0d747da1989fa91713e3cd9bf180d0c50a1f24/diff",
+                "MergedDir": "/devops/docker/overlay2/02d198c7697aba867b60c53dd2cab2689805e09b10af0cc10cb8fde58f592fc8/merged",
+                "UpperDir": "/devops/docker/overlay2/02d198c7697aba867b60c53dd2cab2689805e09b10af0cc10cb8fde58f592fc8/diff",
+                "WorkDir": "/devops/docker/overlay2/02d198c7697aba867b60c53dd2cab2689805e09b10af0cc10cb8fde58f592fc8/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "ec8e70ecafd06f2c2065272fa28a33182a12c1b1ea62529f21c6c961d49b442a",
+                "Source": "/devops/docker/volumes/ec8e70ecafd06f2c2065272fa28a33182a12c1b1ea62529f21c6c961d49b442a/_data",
+                "Destination": "/var",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/lib/modules",
+                "Destination": "/lib/modules",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "observability-demo-control-plane",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "6443/tcp": {}
+            },
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "KIND_EXPERIMENTAL_CONTAINERD_SNAPSHOTTER",
+                "KUBECONFIG=/etc/kubernetes/admin.conf",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "container=docker",
+                "HTTP_PROXY=",
+                "HTTPS_PROXY=",
+                "NO_PROXY="
+            ],
+            "Cmd": null,
+            "Image": "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+            "Volumes": {
+                "/var": {}
+            },
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/usr/local/bin/entrypoint",
+                "/sbin/init"
+            ],
+            "Labels": {
+                "io.x-k8s.kind.cluster": "observability-demo",
+                "io.x-k8s.kind.role": "control-plane"
+            },
+            "StopSignal": "SIGRTMIN+3"
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "kind": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "bd51101b6dfa7c5c95209dd5a08bc65e32a14d4a4fd7f3f86285412127edc5d4",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "observability-demo-control-plane",
+                        "728a3846c43b"
+                    ]
+                }
+            }
+        }
+    }
+]

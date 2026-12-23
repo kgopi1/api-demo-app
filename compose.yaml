@@ -1,12 +1,29 @@
 services:
+  frontend:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://api:5000
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
   api:
-    build: .
+    build: ./api
     environment:
       MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/?retryWrites=false}
-      MONGO_DATABASE: api_demo
-      MONGO_COLLECTION: items
-    ports:
-      - "5000:5000"
+      MONGO_DATABASE: ${MONGO_DATABASE:-api_demo}
+      MONGO_COLLECTION: ${MONGO_COLLECTION:-items}
+    expose:
+      - "5000"
     depends_on:
       mongo:
         condition: service_healthy
@@ -36,7 +53,7 @@ services:
     ports:
       - "9090:9090"
     depends_on:
-      api:
+      frontend:
         condition: service_healthy
     restart: unless-stopped
 

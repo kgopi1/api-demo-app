@@ -1,0 +1,61 @@
+<mxfile host="65bd71144e">
+    <diagram id="system" name="System">
+        <mxGraphModel dx="1766" dy="426" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="XQbe9fkvDFB6JP_VBxfE-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="480" width="680" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend-deployment" data-kind="service" data-model-id="frontend-deployment" data-properties="{&quot;replicas&quot;:1,&quot;port&quot;:8080}" data-provenance="{&quot;path&quot;:&quot;frontend.yaml&quot;,&quot;line&quot;:1}" data-source-label="Deployment&#xa;frontend" data-source-properties="{&quot;replicas&quot;:1,&quot;port&quot;:8080}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Deployment frontend" vertex="1">
+                    <mxGeometry height="62" width="64" x="290" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend-service" data-kind="gateway" data-model-id="frontend-service" data-properties="{&quot;port&quot;:8080,&quot;targetPort&quot;:&quot;http&quot;}" data-provenance="{&quot;path&quot;:&quot;frontend.yaml&quot;,&quot;line&quot;:36}" data-source-label="Service&#xa;frontend:8080" data-source-properties="{&quot;port&quot;:8080,&quot;targetPort&quot;:&quot;http&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Service frontend:8080" vertex="1">
+                    <mxGeometry height="62" width="64" x="520" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-deployment" data-kind="service" data-model-id="api-deployment" data-properties="{&quot;replicas&quot;:1,&quot;port&quot;:5000}" data-provenance="{&quot;path&quot;:&quot;api.yaml&quot;,&quot;line&quot;:1}" data-source-label="Deployment&#xa;api" data-source-properties="{&quot;replicas&quot;:1,&quot;port&quot;:5000}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Deployment api" vertex="1">
+                    <mxGeometry height="62" width="64" x="60" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-service" data-kind="gateway" data-model-id="api-service" data-properties="{&quot;port&quot;:5000,&quot;targetPort&quot;:&quot;http&quot;}" data-provenance="{&quot;path&quot;:&quot;api.yaml&quot;,&quot;line&quot;:45}" data-source-label="Service&#xa;api:5000" data-source-properties="{&quot;port&quot;:5000,&quot;targetPort&quot;:&quot;http&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Service api:5000" vertex="1">
+                    <mxGeometry height="62" width="64" x="290" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="mongo-deployment" data-kind="database" data-model-id="mongo-deployment" data-properties="{&quot;replicas&quot;:1,&quot;port&quot;:27017,&quot;strategy&quot;:&quot;Recreate&quot;}" data-provenance="{&quot;path&quot;:&quot;mongodb.yaml&quot;,&quot;line&quot;:1}" data-source-label="Deployment&#xa;mongo" data-source-properties="{&quot;replicas&quot;:1,&quot;port&quot;:27017,&quot;strategy&quot;:&quot;Recreate&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Deployment mongo" vertex="1">
+                    <mxGeometry height="62" width="64" x="520" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="mongo-service" data-kind="gateway" data-model-id="mongo-service" data-properties="{&quot;port&quot;:27017,&quot;targetPort&quot;:&quot;mongodb&quot;}" data-provenance="{&quot;path&quot;:&quot;mongodb.yaml&quot;,&quot;line&quot;:42}" data-source-label="Service&#xa;mongo:27017" data-source-properties="{&quot;port&quot;:27017,&quot;targetPort&quot;:&quot;mongodb&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="Service mongo:27017" vertex="1">
+                    <mxGeometry height="62" width="64" x="60" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="mongodb-pvc" data-kind="database" data-model-id="mongodb-pvc" data-properties="{&quot;request&quot;:&quot;5Gi&quot;,&quot;accessMode&quot;:&quot;ReadWriteOnce&quot;}" data-provenance="{&quot;path&quot;:&quot;mongodb-storage.yaml&quot;,&quot;line&quot;:21}" data-source-label="PVC&#xa;mongodb-data" data-source-properties="{&quot;request&quot;:&quot;5Gi&quot;,&quot;accessMode&quot;:&quot;ReadWriteOnce&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=pvc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="PVC mongodb-data" vertex="1">
+                    <mxGeometry height="62" width="64" x="290" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="mongodb-pv" data-kind="database" data-model-id="mongodb-pv" data-properties="{&quot;capacity&quot;:&quot;5Gi&quot;,&quot;reclaimPolicy&quot;:&quot;Retain&quot;,&quot;path&quot;:&quot;/var/local-path-provisioner/&quot;}" data-provenance="{&quot;path&quot;:&quot;mongodb-storage.yaml&quot;,&quot;line&quot;:2}" data-source-label="PersistentVolume&#xa;api-demo-mongodb-local" data-source-properties="{&quot;capacity&quot;:&quot;5Gi&quot;,&quot;reclaimPolicy&quot;:&quot;Retain&quot;,&quot;path&quot;:&quot;/var/local-path-provisioner/&quot;}" parent="1" style="shape=mxgraph.kubernetes.icon2;prIcon=pv;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" value="PersistentVolume api-demo-mongodb-local" vertex="1">
+                    <mxGeometry height="62" width="64" x="520" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-0" data-kind="routing" data-model-id="frontend-service-to-deployment" data-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:8080}" data-source-label="selector: app=frontend" data-source-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:8080}" edge="1" parent="1" source="frontend-service" style="endArrow=classic;html=1;rounded=0;" target="frontend-deployment" value="selector: app=frontend">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-1" data-kind="sync" data-model-id="frontend-to-api" data-properties="{&quot;protocol&quot;:&quot;HTTP&quot;,&quot;port&quot;:5000}" data-source-label="API_BASE_URL · http://api:5000" data-source-properties="{&quot;protocol&quot;:&quot;HTTP&quot;,&quot;port&quot;:5000}" edge="1" parent="1" source="frontend-deployment" style="endArrow=classic;html=1;rounded=0;" target="api-service" value="API_BASE_URL · http://api:5000">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-2" data-kind="routing" data-model-id="api-service-to-deployment" data-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:5000}" data-source-label="selector: app=api" data-source-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:5000}" edge="1" parent="1" source="api-service" style="endArrow=classic;html=1;rounded=0;" target="api-deployment" value="selector: app=api">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-3" data-kind="sync" data-model-id="api-to-mongo" data-properties="{&quot;protocol&quot;:&quot;MongoDB&quot;,&quot;port&quot;:27017}" data-source-label="MONGO_URI · mongodb://mongo:27017" data-source-properties="{&quot;protocol&quot;:&quot;MongoDB&quot;,&quot;port&quot;:27017}" edge="1" parent="1" source="api-deployment" style="endArrow=classic;html=1;rounded=0;" target="mongo-service" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;MONGO_URI · mongodb://mongo:27017">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-4" data-kind="routing" data-model-id="mongo-service-to-deployment" data-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:27017}" data-source-label="selector: app=mongo" data-source-properties="{&quot;protocol&quot;:&quot;TCP&quot;,&quot;port&quot;:27017}" edge="1" parent="1" source="mongo-service" style="endArrow=classic;html=1;rounded=0;" target="mongo-deployment" value="selector: app=mongo">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-5" data-kind="storage" data-model-id="mongo-to-pvc" data-properties="{&quot;volume&quot;:&quot;data&quot;,&quot;claim&quot;:&quot;mongodb-data&quot;}" data-source-label="mount /data/db" data-source-properties="{&quot;volume&quot;:&quot;data&quot;,&quot;claim&quot;:&quot;mongodb-data&quot;}" edge="1" parent="1" source="mongo-deployment" style="endArrow=classic;html=1;rounded=0;" target="mongodb-pvc" value="mount /data/db">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-system-6" data-kind="storage" data-model-id="pvc-to-pv" data-properties="{&quot;capacity&quot;:&quot;5Gi&quot;,&quot;storageClass&quot;:&quot;api-demo-local&quot;}" data-source-label="bound volume" data-source-properties="{&quot;capacity&quot;:&quot;5Gi&quot;,&quot;storageClass&quot;:&quot;api-demo-local&quot;}" edge="1" parent="1" source="mongodb-pvc" style="endArrow=classic;html=1;rounded=0;" target="mongodb-pv" value="bound volume">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="XQbe9fkvDFB6JP_VBxfE-2" parent="1" style="aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=ns;labelPerimeter=1;" value="api-demo" vertex="1">
+                    <mxGeometry height="48" width="50" x="610" y="32" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

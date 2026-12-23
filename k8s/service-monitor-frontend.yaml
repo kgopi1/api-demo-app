@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: fe-servicemonitor
+  namespace: api-demo
+spec:
+  selector:
+    matchLabels:
+      app: frontend
+  namespaceSelector:
+    matchNames:
+      - api-demo
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

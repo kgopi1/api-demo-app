@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Demo</title>
+  <style>
+    body { max-width: 860px; margin: 3rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #172033; }
+    h1, h2 { line-height: 1.2; } .panel { border: 1px solid #d8deea; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    label { display: block; margin: .65rem 0 .2rem; } input, textarea { box-sizing: border-box; width: 100%; padding: .6rem; border: 1px solid #aeb8c9; border-radius: 5px; }
+    button { margin-top: .7rem; padding: .55rem .9rem; border: 0; border-radius: 5px; background: #1d4ed8; color: white; cursor: pointer; }
+    .delete { background: #9f1239; } .notice { background: #eff6ff; padding: .7rem; } .error { background: #fff1f2; padding: .7rem; }
+    li { margin: 1rem 0; } small { color: #526079; }
+  </style>
+</head>
+<body>
+  <h1>API Demo</h1>
+  <p>Go web frontend → Python Flask API → MongoDB</p>
+  {{if .Message}}<p class="notice">{{.Message}}</p>{{end}}
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <section class="panel">
+    <h2>Add an item</h2>
+    <form method="post" action="/items">
+      <label for="name">Name</label><input id="name" name="name" required maxlength="200">
+      <label for="description">Description</label><textarea id="description" name="description" rows="3" maxlength="2000"></textarea>
+      <button type="submit">Create item</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Items</h2>
+    {{if .Items}}
+      <ul>{{range .Items}}
+        <li><strong>{{.Name}}</strong><br>{{.Description}}<br><small>{{.CreatedAt}} · {{.ID}}</small>
+          <form method="post" action="/items/delete"><input type="hidden" name="id" value="{{.ID}}"><button class="delete" type="submit">Delete</button></form>
+        </li>
+      {{end}}</ul>
+    {{else}}<p>No items yet. Add one above.</p>{{end}}
+  </section>
+</body>
+</html>

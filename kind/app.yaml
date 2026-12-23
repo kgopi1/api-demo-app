@@ -1,0 +1,18 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: app
+networking:
+  podSubnet: "10.245.0.0/16"
+  serviceSubnet: "10.97.0.0/16"
+nodes:
+- role: control-plane
+  extraMounts:
+  - hostPath: /home/mokshi/Documents/ChatGPT/API-Demo/pv
+    containerPath: /var/local-path-provisioner/
+  kubeadmConfigPatches:
+  - |
+    kind: JoinConfiguration
+    nodeRegistration:
+      kubeletExtraArgs:
+        system-reserved: "cpu=100m,memory=150Mi"
+  

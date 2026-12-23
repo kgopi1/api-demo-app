@@ -1,0 +1,71 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  namespace: api-demo
+  labels:
+    app: mongo
+    tier: db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mongo
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:8.0
+          env:
+          - name: MONGO_INITDB_ROOT_USERNAME # Environment variable name inside the container
+            valueFrom:
+              secretKeyRef:
+                name: mongo-initdb-secret
+                key: username
+          - name: MONGO_INITDB_ROOT_PASSWORD # Environment variable name inside the container
+            valueFrom:
+              secretKeyRef:
+                name: mongo-initdb-secret
+                key: password
+          ports:
+            - name: mongodb
+              containerPort: 27017
+          readinessProbe:
+            exec:
+              command:
+                - mongosh
+                - --quiet
+                - --eval
+                - "db.adminCommand('ping').ok"
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data/db
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mongodb-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+  namespace: api-demo
+  labels:
+    app: mongo
+    tier: db
+spec:
+  selector:
+    app: mongo
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: mongodb

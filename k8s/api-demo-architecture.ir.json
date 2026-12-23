@@ -1,0 +1,163 @@
+{
+  "schema": "drawio-skill/diagram-ir/v1",
+  "metadata": {
+    "title": "API Demo — Kubernetes Architecture",
+    "created": "2026-12-23T13:27:35+00:00",
+    "source": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+    "importer": "k8s"
+  },
+  "nodes": [
+    {
+      "id": "api-demo/Deployment/api",
+      "label": "api",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=deploy",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/Service/api",
+      "label": "api",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=svc",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/Deployment/frontend",
+      "label": "frontend",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=deploy",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/Service/frontend",
+      "label": "frontend",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=svc",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "PersistentVolume/api-demo-mongodb-local",
+      "label": "api-demo-mongodb-local",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=pv",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/PersistentVolumeClaim/mongodb-data",
+      "label": "mongodb-data",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=pvc",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/Deployment/mongo",
+      "label": "mongo",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=deploy",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "api-demo/Service/mongo",
+      "label": "mongo",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=svc",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    },
+    {
+      "id": "Namespace/api-demo",
+      "label": "api-demo",
+      "kind": "service",
+      "properties": {},
+      "style": "aspect=fixed;sketch=0;html=1;dashed=0;whitespace=wrap;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#2875E2;strokeColor=#ffffff;points=[[0.005,0.63,0],[0.1,0.2,0],[0.9,0.2,0],[0.5,0,0],[0.995,0.63,0],[0.72,0.99,0],[0.5,1,0],[0.28,0.99,0]];shape=mxgraph.kubernetes.icon2;prIcon=ns",
+      "width": 50,
+      "height": 48,
+      "provenance": {
+        "path": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+        "importer": "k8s"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "api-demo/Deployment/mongo--api-demo/PersistentVolumeClaim/mongodb-data",
+      "source": "api-demo/Deployment/mongo",
+      "target": "api-demo/PersistentVolumeClaim/mongodb-data",
+      "label": "",
+      "kind": "relation",
+      "properties": {}
+    },
+    {
+      "id": "api-demo/Service/api--api-demo/Deployment/api",
+      "source": "api-demo/Service/api",
+      "target": "api-demo/Deployment/api",
+      "label": "",
+      "kind": "relation",
+      "properties": {}
+    },
+    {
+      "id": "api-demo/Service/frontend--api-demo/Deployment/frontend",
+      "source": "api-demo/Service/frontend",
+      "target": "api-demo/Deployment/frontend",
+      "label": "",
+      "kind": "relation",
+      "properties": {}
+    },
+    {
+      "id": "api-demo/Service/mongo--api-demo/Deployment/mongo",
+      "source": "api-demo/Service/mongo",
+      "target": "api-demo/Deployment/mongo",
+      "label": "",
+      "kind": "relation",
+      "properties": {}
+    }
+  ],
+  "views": []
+}

@@ -1,0 +1,34 @@
+---
+cluster:
+  name: kind-app
+
+destinations:
+  loki:
+    type: loki
+    url: http://loki-gateway.loki.svc.cluster.local/loki/api/v1/push
+
+clusterEvents:
+  enabled: true
+  collector: alloy-singleton
+  namespaces:
+    - monitoring
+    - api-demo
+    - loki
+
+podLogsViaKubernetesApi:
+  enabled: true
+  collector: alloy-logs
+  namespaces:
+    - monitoring
+    - api-demo
+    - loki
+
+  structuredMetadata:
+    pod: pod  # Set structured metadata "pod" from label "pod"
+
+# Collectors
+collectors:
+  alloy-singleton:
+    presets: [singleton]
+  alloy-logs:
+    presets: [clustered]

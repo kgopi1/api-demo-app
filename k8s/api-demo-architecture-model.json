@@ -1,0 +1,30 @@
+{
+  "schema": "drawio-skill/diagram-ir/v1",
+  "metadata": {
+    "title": "API Demo — Kubernetes Architecture",
+    "source": "/home/mokshi/Documents/ChatGPT/API-Demo/k8s",
+    "importer": "k8s",
+    "created": "2026-12-23"
+  },
+  "nodes": [
+    {"id":"namespace-api-demo","label":"Namespace\napi-demo","kind":"service","properties":{"namespace":"api-demo","trust_boundary":"api-demo"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=ns;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"namespace.yaml","line":1}},
+    {"id":"frontend-deployment","label":"Deployment\nfrontend","kind":"service","properties":{"replicas":1,"port":8080},"style":"shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"frontend.yaml","line":1}},
+    {"id":"frontend-service","label":"Service\nfrontend:8080","kind":"gateway","properties":{"port":8080,"targetPort":"http"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"frontend.yaml","line":36}},
+    {"id":"api-deployment","label":"Deployment\napi","kind":"service","properties":{"replicas":1,"port":5000},"style":"shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"api.yaml","line":1}},
+    {"id":"api-service","label":"Service\napi:5000","kind":"gateway","properties":{"port":5000,"targetPort":"http"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"api.yaml","line":45}},
+    {"id":"mongo-deployment","label":"Deployment\nmongo","kind":"database","properties":{"replicas":1,"port":27017,"strategy":"Recreate"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=deploy;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"mongodb.yaml","line":1}},
+    {"id":"mongo-service","label":"Service\nmongo:27017","kind":"gateway","properties":{"port":27017,"targetPort":"mongodb"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=svc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"mongodb.yaml","line":42}},
+    {"id":"mongodb-pvc","label":"PVC\nmongodb-data","kind":"database","properties":{"request":"5Gi","accessMode":"ReadWriteOnce"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=pvc;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"mongodb-storage.yaml","line":21}},
+    {"id":"mongodb-pv","label":"PersistentVolume\napi-demo-mongodb-local","kind":"database","properties":{"capacity":"5Gi","reclaimPolicy":"Retain","path":"/var/local-path-provisioner/"},"style":"shape=mxgraph.kubernetes.icon2;prIcon=pv;aspect=fixed;html=1;fillColor=#326CE5;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;","width":64,"height":62,"provenance":{"path":"mongodb-storage.yaml","line":2}}
+  ],
+  "edges": [
+    {"id":"frontend-service-to-deployment","source":"frontend-service","target":"frontend-deployment","label":"selector: app=frontend","kind":"routing","properties":{"protocol":"TCP","port":8080}},
+    {"id":"frontend-to-api","source":"frontend-deployment","target":"api-service","label":"API_BASE_URL · http://api:5000","kind":"sync","properties":{"protocol":"HTTP","port":5000}},
+    {"id":"api-service-to-deployment","source":"api-service","target":"api-deployment","label":"selector: app=api","kind":"routing","properties":{"protocol":"TCP","port":5000}},
+    {"id":"api-to-mongo","source":"api-deployment","target":"mongo-service","label":"MONGO_URI · mongodb://mongo:27017","kind":"sync","properties":{"protocol":"MongoDB","port":27017}},
+    {"id":"mongo-service-to-deployment","source":"mongo-service","target":"mongo-deployment","label":"selector: app=mongo","kind":"routing","properties":{"protocol":"TCP","port":27017}},
+    {"id":"mongo-to-pvc","source":"mongo-deployment","target":"mongodb-pvc","label":"mount /data/db","kind":"storage","properties":{"volume":"data","claim":"mongodb-data"}},
+    {"id":"pvc-to-pv","source":"mongodb-pvc","target":"mongodb-pv","label":"bound volume","kind":"storage","properties":{"capacity":"5Gi","storageClass":"api-demo-local"}}
+  ],
+  "views": []
+}
