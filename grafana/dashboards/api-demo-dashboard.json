@@ -647,7 +647,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"api\"}[15m])) by (namespace, container)",
+                        "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"api-demo\"}[15m])) by (namespace, container)",
                         "legendFormat": "__auto",
                         "range": true
                       },
