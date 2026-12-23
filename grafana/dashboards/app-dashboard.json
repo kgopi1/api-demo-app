@@ -900,7 +900,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(increase(http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range]))",
+                        "expr": "sum(increase(api_http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -981,7 +981,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(sum(increase(http_request_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(http_request_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0)) /(sum(increase(http_request_total{job=\"$job\"}[$__range])))",
+                        "expr": "(sum(increase(api_http_request_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(api_http_request_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0)) /(sum(increase(api_http_request_total{job=\"$job\"}[$__range])))",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -1238,7 +1238,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "rate(http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range])",
+                        "expr": "rate(api_http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range])",
                         "legendFormat": "{{status}}",
                         "range": true
                       },
@@ -1353,7 +1353,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(rate(http_request_total[$__range])) by (status)",
+                        "expr": "sum(rate(api_http_request_total[$__range])) by (status)",
                         "legendFormat": "Status {{status}}",
                         "range": true
                       },
@@ -1436,7 +1436,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.5, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
+                        "expr": "histogram_quantile(0.5, sum(rate(api_http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "legendFormat": "p50 {{le}}",
                         "range": true
                       },
@@ -1457,7 +1457,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.90, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
+                        "expr": "histogram_quantile(0.90, sum(rate(api_http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "instant": false,
                         "legendFormat": "p90 {{le}}",
                         "range": true
@@ -1479,7 +1479,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
+                        "expr": "histogram_quantile(0.95, sum(rate(api_http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "instant": false,
                         "legendFormat": "p95",
                         "range": true
@@ -1501,7 +1501,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
+                        "expr": "histogram_quantile(0.99, sum(rate(api_http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "instant": false,
                         "legendFormat": "p99 {{le}}",
                         "range": true
@@ -1963,10 +1963,10 @@
         "spec": {
           "allowCustomValue": true,
           "current": {
-            "text": "python-api",
-            "value": "python-api"
+            "text": "api",
+            "value": "api"
           },
-          "definition": "label_values({job=\"python-api\"},job)",
+          "definition": "label_values({job=\"api\"},job)",
           "hide": "dontHide",
           "includeAll": false,
           "multi": false,
